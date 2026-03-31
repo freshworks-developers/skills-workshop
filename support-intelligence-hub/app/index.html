@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Support Intelligence Hub</title>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="{{{appclient}}}"></script>
+  <link rel="stylesheet" type="text/css" href="styles/style.css" />
+</head>
+<body>
+  <div id="app-root">
+    <section id="dashboard-view" class="view hidden">
+      <div class="page-header">
+        <h2>Support Intelligence Hub</h2>
+        <div class="header-meta">
+          <fw-pill color="blue">
+            <fw-icon name="graph" slot="icon"></fw-icon>
+            Live mock operations view
+          </fw-pill>
+          <fw-pill color="green">
+            <fw-icon name="success" slot="icon"></fw-icon>
+            SLA stable
+          </fw-pill>
+        </div>
+      </div>
+
+      <fw-inline-message type="info" open>
+        Frontend-first mode with local mock data and simulated states.
+      </fw-inline-message>
+
+      <div class="toolbar">
+        <fw-select id="team-filter" label="Team" clear-input>
+          <fw-select-option value="all" selected>All Teams</fw-select-option>
+          <fw-select-option value="Billing">Billing</fw-select-option>
+          <fw-select-option value="Logistics">Logistics</fw-select-option>
+          <fw-select-option value="Returns">Returns</fw-select-option>
+          <fw-select-option value="Technical">Technical</fw-select-option>
+        </fw-select>
+        <fw-select id="status-filter" label="Status" clear-input>
+          <fw-select-option value="all" selected>All Statuses</fw-select-option>
+          <fw-select-option value="open">Open</fw-select-option>
+          <fw-select-option value="pending">Pending</fw-select-option>
+          <fw-select-option value="resolved">Resolved</fw-select-option>
+        </fw-select>
+        <fw-select id="priority-filter" label="Priority" clear-input>
+          <fw-select-option value="all" selected>All Priorities</fw-select-option>
+          <fw-select-option value="high">High</fw-select-option>
+          <fw-select-option value="medium">Medium</fw-select-option>
+          <fw-select-option value="low">Low</fw-select-option>
+        </fw-select>
+        <fw-input id="search-filter" label="Search subject" placeholder="Type to filter"></fw-input>
+        <div class="toggle-wrap">
+          <fw-toggle id="show-only-breached" size="small"></fw-toggle>
+          <fw-label value="Show only SLA risk"></fw-label>
+        </div>
+      </div>
+
+      <div class="state-actions">
+        <fw-button id="simulate-loading" color="secondary">Simulate Loading</fw-button>
+        <fw-button id="simulate-empty" color="secondary">Simulate Empty</fw-button>
+        <fw-button id="simulate-error" color="secondary">Simulate Error</fw-button>
+        <fw-button id="clear-state" color="primary">Reset</fw-button>
+      </div>
+
+      <div id="dashboard-state"></div>
+
+      <fw-tabs>
+        <fw-tab slot="tab" panel="overview">Overview</fw-tab>
+        <fw-tab slot="tab" panel="teamworkload">Team Workload</fw-tab>
+        <fw-tab slot="tab" panel="slahealth">SLA Health</fw-tab>
+
+        <fw-tab-panel name="overview">
+          <div id="overview-panel"></div>
+        </fw-tab-panel>
+
+        <fw-tab-panel name="teamworkload">
+          <div id="team-workload-panel"></div>
+        </fw-tab-panel>
+
+        <fw-tab-panel name="slahealth">
+          <div id="sla-panel"></div>
+        </fw-tab-panel>
+      </fw-tabs>
+    </section>
+
+  </div>
+</body>
+<script defer src="scripts/app.js"></script>
+<script async type="module" src="https://cdn.jsdelivr.net/npm/@freshworks/crayons@v4/dist/crayons/crayons.esm.js"></script>
+<script async nomodule src="https://cdn.jsdelivr.net/npm/@freshworks/crayons@v4/dist/crayons/crayons.js"></script>
+</html>
